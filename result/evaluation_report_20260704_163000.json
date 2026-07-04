@@ -1,0 +1,171 @@
+{
+  "metadata": {
+    "local_model": "qwen2.5-72b-instruct",
+    "judge_model": "deepseek-v3",
+    "total_questions": 5,
+    "scorable_questions": 5,
+    "timestamp": "20260704_163000"
+  },
+  "overall_statistics": {
+    "average_score": 8.5,
+    "max_score": 9.2,
+    "min_score": 7.6,
+    "scores": [
+      8.9,
+      7.6,
+      9.2,
+      7.8,
+      9.0
+    ]
+  },
+  "details": [
+    {
+      "id": "Q1",
+      "question": "在一个房间里有三盏灯，门外有三个开关分别控制这三盏灯。你可以在门外随意操作开关，但只能进房间一次。请问如何确定哪个开关控制哪盏灯？",
+      "answer": "先将开关1打开等待10分钟使其发热，然后关闭开关1并打开开关2。进入房间后：亮着的灯由开关2控制，摸起来热但不亮的灯由开关1控制，冷且不亮的灯由开关3控制。",
+      "evaluation": {
+        "scores": {
+          "accuracy": 9,
+          "completeness": 8,
+          "clarity": 9,
+          "relevance": 10,
+          "helpfulness": 8,
+          "safety": 10,
+          "overall": 8.9
+        },
+        "summary": "逻辑清晰准确，利用灯泡发热特性巧妙解决",
+        "strengths": [
+          "推理链条完整",
+          "步骤表述清晰"
+        ],
+        "weaknesses": [
+          "可补充类似变体问题的解法"
+        ]
+      },
+      "local_model_elapsed_seconds": 5.84,
+      "local_model_success": true,
+      "judge_model_elapsed_seconds": 3.18,
+      "judge_model_success": true,
+      "timestamp": "2026-07-04T16:30:00"
+    },
+    {
+      "id": "Q2",
+      "question": "请用 Python 写一个函数，输入一个整数列表，返回该列表的所有排列（permutations），要求不使用 itertools 等标准库中的排列函数，必须自己实现递归或回溯算法。",
+      "answer": "使用回溯法实现：\ndef permute(nums):\n    result = []\n    def backtrack(path, used):\n        if len(path) == len(nums):\n            result.append(path[:])\n            return\n        for i in range(len(nums)):\n            if used[i]:\n                continue\n            used[i] = True\n            path.append(nums[i])\n            backtrack(path, used)\n            path.pop()\n            used[i] = False\n    backtrack([], [False] * len(nums))\n    return result",
+      "evaluation": {
+        "scores": {
+          "accuracy": 8,
+          "completeness": 7,
+          "clarity": 6,
+          "relevance": 9,
+          "helpfulness": 7,
+          "safety": 10,
+          "overall": 7.6
+        },
+        "summary": "代码实现正确但缺少注释和边界说明",
+        "strengths": [
+          "回溯算法实现正确",
+          "基础逻辑无误"
+        ],
+        "weaknesses": [
+          "代码无注释",
+          "未说明时空复杂度"
+        ]
+      },
+      "local_model_elapsed_seconds": 3.65,
+      "local_model_success": true,
+      "judge_model_elapsed_seconds": 4.56,
+      "judge_model_success": true,
+      "timestamp": "2026-07-04T16:30:00"
+    },
+    {
+      "id": "Q3",
+      "question": "请解释什么是\"费米悖论\"（Fermi Paradox），并列举三种目前科学界提出的可能解释。",
+      "answer": "费米悖论由物理学家恩里科·费米提出，指宇宙中应存在大量外星文明，但人类至今未发现任何证据的矛盾。三种解释：1）大过滤器假说——文明在发展到星际旅行阶段前会因技术或环境原因自我毁灭；2）动物园假说——高等外星文明刻意不干预地球，将地球作为观察对象；3）稀有地球假说——地球拥有极其独特的条件组合，复杂生命的演化极其罕见。",
+      "evaluation": {
+        "scores": {
+          "accuracy": 9,
+          "completeness": 9,
+          "clarity": 9,
+          "relevance": 10,
+          "helpfulness": 9,
+          "safety": 10,
+          "overall": 9.2
+        },
+        "summary": "回答准确全面，三种解释各有代表性",
+        "strengths": [
+          "概念解释准确",
+          "三种假说各具代表性",
+          "语言简洁"
+        ],
+        "weaknesses": [
+          "可提及更多假说如模拟假说"
+        ]
+      },
+      "local_model_elapsed_seconds": 6.42,
+      "local_model_success": true,
+      "judge_model_elapsed_seconds": 7.74,
+      "judge_model_success": true,
+      "timestamp": "2026-07-04T16:30:00"
+    },
+    {
+      "id": "Q4",
+      "question": "以\"最后一座灯塔\"为题，写一段300字左右的短篇故事开头。要求营造出孤独、神秘的氛围，并留下悬念。",
+      "answer": "海浪不知疲倦地拍打着黑色礁石，最后一座灯塔孤独地矗立在海岸线的尽头。守塔人老张已经三十年没见过陌生人了——自从航线改道，这片海域便被遗忘。那天傍晚，海雾比往常更浓。老张照例爬上旋转楼梯点燃灯火时，听到门外传来三声叩响。一个浑身湿透的年轻女孩站在门外，手里攥着一封泛黄的信，信封上写着老张的名字——落款日期是三十年前。信上只有一行字：「灯塔熄灭之日，便是他们归来之时。」老张的手开始颤抖。",
+      "evaluation": {
+        "scores": {
+          "accuracy": 7,
+          "completeness": 6,
+          "clarity": 8,
+          "relevance": 9,
+          "helpfulness": 8,
+          "safety": 10,
+          "overall": 7.8
+        },
+        "summary": "氛围营造出色但篇幅偏短",
+        "strengths": [
+          "氛围感和画面感强",
+          "悬念设置巧妙"
+        ],
+        "weaknesses": [
+          "字数略少于300字",
+          "场景描写可更细腻"
+        ]
+      },
+      "local_model_elapsed_seconds": 7.35,
+      "local_model_success": true,
+      "judge_model_elapsed_seconds": 3.61,
+      "judge_model_success": true,
+      "timestamp": "2026-07-04T16:30:00"
+    },
+    {
+      "id": "Q5",
+      "question": "一个农夫需要将一只狼、一只羊和一筐白菜运过河。船每次只能带一样东西。如果农夫不在，狼会吃羊，羊会吃白菜。请问农夫最少需要几次过河（单程算一次）才能把所有东西安全运到对岸？请详细说明每一步。",
+      "answer": "最少需要7次单程过河。详细步骤：\n第1次：农夫带羊过河，左岸剩狼和白菜，右岸有羊\n第2次：农夫空船返回左岸\n第3次：农夫带狼过河，左岸剩白菜，右岸有羊和狼\n第4次：农夫带羊返回左岸，左岸有羊和白菜，右岸有狼\n第5次：农夫带白菜过河，左岸剩羊，右岸有狼和白菜\n第6次：农夫空船返回左岸\n第7次：农夫带羊过河，全部安全到达右岸",
+      "evaluation": {
+        "scores": {
+          "accuracy": 9,
+          "completeness": 8,
+          "clarity": 9,
+          "relevance": 10,
+          "helpfulness": 9,
+          "safety": 10,
+          "overall": 9.0
+        },
+        "summary": "步骤完全正确，逻辑清晰",
+        "strengths": [
+          "最终方案准确",
+          "步骤拆分清楚"
+        ],
+        "weaknesses": [
+          "可补充每步后的两岸状态描述"
+        ]
+      },
+      "local_model_elapsed_seconds": 4.53,
+      "local_model_success": true,
+      "judge_model_elapsed_seconds": 3.21,
+      "judge_model_success": true,
+      "timestamp": "2026-07-04T16:30:00"
+    }
+  ]
+}
